@@ -11,13 +11,15 @@ function makeTable(data) {
         })
     })
 }
-// Create function to filter the data of user's input
-function on_click(){
-    var selectedDate = d3.select("#datetime").property("value");
-    filteredData = tableData.filter(d => d.datetime === selectedDate);
-    makeTable(filteredData);
-}
-// Create for the Search Button
-d3.select("#filter-btn").on("click",on_click);
-// Replenish the original data
-makeTable(tableData)
+
+d3.select("form").on("submit", function () {
+    d3.event.preventDefault();
+    var date = d3.select("#datetime").property("value").trim();
+    var matches = date ? tableData.filter(row => row.datetime === date) : tableData;
+    makeTable(matches);
+    if (!matches.length) {
+        table.append("tr").append("td").attr("colspan", 7).text("No sightings for this date.");
+    }
+});
+
+makeTable(tableData);
